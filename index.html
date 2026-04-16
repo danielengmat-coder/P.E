@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeamento Trimestral CS G30</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #020617; /* Slate 950 */
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 0;
+            place-items: center;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #0f172a; /* Slate 900 */
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            height: 720px;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+            color: #cbd5e1;
+        }
+
+        /* Ambient Background Glow */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -30%; right: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: 0; pointer-events: none;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.03) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: 0; pointer-events: none;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* 2. CONSISTENT TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f8fafc;
+            margin: 0;
+        }
+
+        p, li, .subtitle, td, th {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .slide-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 100%;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-title::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 38px;
+            background: linear-gradient(to bottom, #38bdf8, #34d399);
+            border-radius: 3px;
+        }
+
+        h3 { font-size: 24px; margin-bottom: 15px; }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* 3. LAYOUT DEFINITIONS */
+        
+        /* Title Slide */
+        .title-layout { text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .title-layout h1 { font-size: 72px; font-weight: 800; letter-spacing: -2px; margin-bottom: 20px; line-height: 1.1; }
+        .title-layout h1 span { color: #38bdf8; }
+        .title-layout .subtitle { font-size: 24px; color: #94a3b8; max-width: 800px; margin: 0 auto; }
+
+        /* Highlighted Numbers */
+        .highlight-numbers-layout { display: flex; gap: 40px; width: 100%; justify-content: center; }
+        .highlight-numbers-layout > div {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            flex: 1;
+        }
+        .highlight-numbers-layout .number { font-size: 80px; font-weight: 800; font-family: 'Plus Jakarta Sans'; line-height: 1; margin-bottom: 15px; outline: none; border-radius: 8px;}
+        .highlight-numbers-layout .number:focus { background: rgba(255,255,255,0.05); }
+        .number.blue { color: #38bdf8; }
+        .number.green { color: #34d399; }
+        .number.red { color: #fb7185; }
+        .highlight-numbers-layout .number-label { font-size: 20px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+        .highlight-numbers-layout p { font-size: 16px; color: #94a3b8; }
+
+        /* Two Column Tiled Text */
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+        .two-column.tiled > div {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 40px;
+        }
+        .two-column.tiled h3 { display: flex; align-items: center; gap: 15px; font-size: 26px; margin-bottom: 30px; }
+        .two-column.tiled ul { list-style: none; padding: 0; }
+        .two-column.tiled li { position: relative; padding-left: 40px; margin-bottom: 25px; }
+        .two-column.tiled li i { position: absolute; left: 0; top: 4px; font-size: 22px; }
+        .two-column.tiled li strong { display: block; color: #f8fafc; margin-bottom: 5px; }
+
+        /* Tiled Text With Icons */
+        .tiled-content { display: flex; gap: 30px; width: 100%; align-items: stretch; }
+        .tile {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 40px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .tile .icon {
+            width: 60px; height: 60px; border-radius: 12px;
+            background: rgba(56, 189, 248, 0.1); color: #38bdf8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; margin-bottom: 25px;
+        }
+        .tile h3 { font-size: 22px; margin-bottom: 15px; color: #f8fafc; }
+        .tile p { font-size: 16px; color: #cbd5e1; margin: 0; }
+
+        /* Doughnut Chart Layout */
+        .doughnut-chart-container { display: flex; align-items: center; justify-content: center; gap: 80px; width: 100%; }
+        .doughnut-chart {
+            width: 380px; height: 380px; border-radius: 50%;
+            background: conic-gradient(#a78bfa 0% 15%, #fb923c 15% 35%, #34d399 35% 65%, #38bdf8 65% 100%);
+            position: relative;
+            box-shadow: inset 0 0 0 12px #0f172a, 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .doughnut-chart::after {
+            content: 'Os 4 Pilares';
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 260px; height: 260px; background-color: #0f172a; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: 24px; color: #f8fafc;
+        }
+        .legend { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+        .legend li { display: flex; align-items: center; font-size: 20px; color: #f8fafc; font-weight: 500; }
+        .legend .color-box { width: 20px; height: 20px; border-radius: 6px; margin-right: 15px; }
+
+        /* Timeline Layout */
+        .timeline-layout { display: flex; align-items: stretch; justify-content: space-between; position: relative; width: 100%; height: stretch; margin-top: 40px; }
+        .timeline-line { background-color: #334155; height: 4px; left: 0; position: absolute; top: 50%; transform: translateY(-2px); width: 100%; z-index: 0; }
+        .timeline-item { position: relative; text-align: center; width: 25%; }
+        .timeline-item::after {
+            content: ''; background-color: #0f172a; border: 4px solid #38bdf8;
+            border-radius: 50%; height: 20px; width: 20px;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;
+        }
+        .timeline-item .content-wrapper { position: absolute; width: 100%; padding: 0 15px; }
+        .timeline-item:nth-child(odd) .content-wrapper { bottom: 50%; margin-bottom: 25px; }
+        .timeline-item:nth-child(even) .content-wrapper { margin-top: 25px; top: 50%; }
+        .timeline-item h3 { font-size: 20px; color: #f8fafc; margin-bottom: 8px; }
+        .timeline-item p { font-size: 15px; color: #94a3b8; }
+
+        /* Section Title Layout */
+        .section-title-layout { align-items: center; display: flex; flex-direction: column; height: 100%; justify-content: center; text-align: center; width: 100%; }
+        .section-title-layout h2 { font-size: 56px; margin-bottom: 20px; }
+        .section-title-layout p { font-size: 24px; color: #cbd5e1; max-width: 800px; margin: 0 auto; }
+        .section-title-layout hr { background: linear-gradient(to right, transparent, #38bdf8, transparent); border: none; height: 2px; margin: 40px auto; width: 300px; }
+
+        /* Bar Chart Layout */
+        .chart-container { display: flex; flex-direction: column; gap: 25px; width: 100%; }
+        .bar { display: flex; align-items: center; gap: 20px; }
+        .bar .label { color: #f8fafc; flex: 0 0 240px; font-weight: 600; text-align: right; }
+        .bar .bar-inner { background-color: rgba(30, 41, 59, 0.8); border-radius: 8px; flex-grow: 1; height: 45px; overflow: hidden; }
+        .bar .bar-fill { align-items: center; border-radius: 8px; color: #020617; display: flex; font-size: 16px; font-weight: 700; height: 100%; justify-content: flex-end; padding-right: 15px; }
+
+        /* Table Layout */
+        .table-layout { width: 100%; background: rgba(30, 41, 59, 0.5); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .table-layout table { border-collapse: collapse; width: 100%; }
+        .table-layout th, .table-layout td { padding: 24px 30px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-layout th { background: rgba(15, 23, 42, 0.8); color: #94a3b8; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .table-layout td { color: #f8fafc; font-size: 18px; }
+        .table-layout tr:last-child td { border-bottom: none; }
+        .dept-tag { padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+
+        /* Bleed Image Right */
+        .bleed-image-layout { align-items: start; display: grid; gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+        .bleed-image-layout > .content-container { padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; }
+        .bleed-image-layout img.bleed-image-side { display: block; height: 720px; width: 100%; object-fit: cover; opacity: 0.8;}
+        .bleed-text-side h3 { font-size: 32px; margin-bottom: 20px; }
+        .bleed-text-side p { font-size: 20px; color: #cbd5e1; margin-bottom: 20px; }
+
+        /* Image Right Text Left */
+        .image-right-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; align-items: center; }
+        .image-right-layout .bullet-list ul { list-style: none; padding: 0; margin: 0; }
+        .image-right-layout .bullet-list li { position: relative; padding-left: 40px; margin-bottom: 25px; color: #f8fafc; }
+        .image-right-layout .bullet-list i { position: absolute; left: 0; top: 4px; font-size: 24px; color: #fb923c; }
+        .image-right-layout .image-wrapper { height: 450px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: #000; }
+        .image-right-layout .image-wrapper img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+
+        /* Q&A */
+        .qa-layout { text-align: center; width: 100%; }
+        .qa-layout h2 { font-size: 90px; color: #38bdf8; margin-bottom: 20px; letter-spacing: -2px; }
+        .qa-layout p { font-size: 24px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>Planeamento Estratégico<br><span>Navegadores CS (Q2)</span></h1>
+        <p class="subtitle">A Jornada do Cliente G30: Da Distribuição à Expansão</p>
+    </div>
+</div>
+
+<!-- Slide 2: Highlighted_Numbers -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Retrospectiva Operacional</h2>
+    <div class="content-area">
+        <div class="highlight-numbers-layout">
+            <div>
+                <div class="number blue" contenteditable="true">--%</div>
+                <div class="number-label">SLA de 1º Contacto (< 2h)</div>
+                <p>Abordagem inicial eficiente após distribuição no CRM.</p>
+            </div>
+            <div>
+                <div class="number green" contenteditable="true">--%</div>
+                <div class="number-label">SLA de Kick-off (≤ 6h)</div>
+                <p>Agendamento concluído dentro da janela estratégica.</p>
+            </div>
+            <div>
+                <div class="number red" contenteditable="true">--%</div>
+                <div class="number-label">Fricção no Handoff</div>
+                <p>Cards devolvidos por ausência do SPICED preenchido.</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-size: 15px; color: #64748b;">(Clique nos campos tracejados acima para inserir os dados reais da sua operação)</p>
+    </div>
+</div>
+
+<!-- Slide 3: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Análise Qualitativa</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3 style="color: #34d399;"><i class="fa-solid fa-circle-check"></i> Destaques</h3>
+                <ul>
+                    <li><i class="fa-solid fa-robot" style="color: #34d399;"></i> <strong>Adoção do Gideão (IA)</strong> Pilotos a usar a inteligência para objeções.</li>
+                    <li><i class="fa-solid fa-users" style="color: #34d399;"></i> <strong>Engajamento G30</strong> Alta adesão na Fábrica de Pré-Vendas.</li>
+                    <li><i class="fa-solid fa-magnifying-glass-chart" style="color: #34d399;"></i> <strong>Técnica dos 5 Porquês</strong> Sucesso em mapear a raiz da dor no Kick-off.</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="color: #fb7185;"><i class="fa-solid fa-triangle-exclamation"></i> Gargalos</h3>
+                <ul>
+                    <li><i class="fa-solid fa-ban" style="color: #fb7185;"></i> <strong>Regra de Ouro Quebrada</strong> Cards sem "Pain" vindos dos Closers.</li>
+                    <li><i class="fa-solid fa-hourglass-half" style="color: #fb7185;"></i> <strong>Limbo de Leads</strong> Alto tempo de resposta nas lojas.</li>
+                    <li><i class="fa-solid fa-ghost" style="color: #fb7185;"></i> <strong>Clientes Desaparecidos</strong> Desgaste braçal para reengajar contactos.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Os Nossos Focos Estratégicos</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>1. Blindagem do Handoff</h3>
+                <p>Assegurar 100% de preenchimento do SPICED. Sem a "Dor" (Pain), o Navegador opera cego no Kick-off.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-gears"></i></div>
+                <h3>2. Motor de Retenção</h3>
+                <p>Execução rigorosa do Plano Mensal na base: 1 otimização de rotina + 1 ação de pico de vendas (caixa).</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <h3>3. Rota de Expansão</h3>
+                <p>Aprimorar o PPL e as Reuniões de 90 dias com o Método MAPA para garantir Cross-sells e Upsells orgânicos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Doughnut_Chart_For_Proportions -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Matriz de Distribuição</h2>
+    <div class="content-area">
+        <div class="doughnut-chart-container">
+            <div class="doughnut-chart"></div>
+            <ul class="legend">
+                <li><div class="color-box" style="background-color: #38bdf8;"></div>Marketing - Dor: Poucos Leads</li>
+                <li><div class="color-box" style="background-color: #34d399;"></div>Comercial - Dor: Baixa Conversão</li>
+                <li><div class="color-box" style="background-color: #fb923c;"></div>Operacional - Dor: Estoque Parado</li>
+                <li><div class="color-box" style="background-color: #a78bfa;"></div>Adm / Fin - Dor: Gestão de Caixa</li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 40px; color: #94a3b8; font-style: italic;">
+            O Navegador especialista é alocado cruzando o "Situation" (Tamanho da Loja) com o "Pain" (A Dor).
+        </p>
+    </div>
+</div>
+
+<!-- Slide 6: Timeline -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">A Jornada do Cliente</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>1. Tração Inicial</h3>
+                    <p>Distribuição do Card, Primeiro Contacto (< 2h) e Kick-off (≤ 6h).</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>2. Primeiro Impacto</h3>
+                    <p>Implementação imediata dos "Quick Wins" definidos no Kick-off.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>3. Gestão Recorrente</h3>
+                    <p>Cadência do Plano Mensal e monitorização contínua pelo Navegador.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>4. Reunião de 90 Dias</h3>
+                    <p>Revisão do PPL, comprovação de ROI e gatilhos de Expansão (Upsell).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Section_Title (Formula) -->
+<div class="slide-container" id="slide7">
+    <div class="section-title-layout">
+        <h2>O Motor da Retenção</h2>
+        <p>A fórmula inegociável executada pelo CS em cada <strong>Plano Mensal</strong> para garantir o sucesso do cliente G30.</p>
+        <hr>
+        <div id="formula-container" style="display: flex; justify-content: center; font-size: 32px; color: #f8fafc; background: rgba(15, 23, 42, 0.6); padding: 30px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.3);">
+            <div style="display: flex; align-items: center;">
+                <span style="color: #38bdf8;">1 Rotina (Eficiência)</span>
+                <span style="margin: 0 20px; color: #94a3b8;">+</span>
+                <span style="color: #34d399;">1 Pico de Vendas (Caixa)</span>
+                <span style="margin: 0 20px; color: #94a3b8;">=</span>
+                <span style="color: #f8fafc; font-weight: bold;">Impacto Recorrente</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Bar_Chart_For_Comparisons -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Aderência aos Eventos G30</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="bar">
+                <div class="label">Mentoria Imersiva (Guga)</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 85%; background: linear-gradient(90deg, #8b5cf6, #a78bfa);">85% (Mensal / Pilotos)</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">Vendedor Turbo</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 78%; background: linear-gradient(90deg, #0284c7, #38bdf8);">78% (1ª Quinzena)</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">Fábrica de Pré-Vendas</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 62%; background: linear-gradient(90deg, #059669, #34d399);">62% (Quinzenal)</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">Plantão de Tráfego</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 55%; background: linear-gradient(90deg, #ea580c, #fb923c);">55% (Semanal)</div></div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color: #94a3b8;">A presença nos rituais coletivos sustenta a cultura da loja e facilita o trabalho individual do Navegador.</p>
+    </div>
+</div>
+
+<!-- Slide 9: Table -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Alinhamento Interligado</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Área Parceira</th>
+                        <th>Ação Necessária</th>
+                        <th>Impacto na Equipa de CS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="dept-tag" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">Vendas (Closers)</span></td>
+                        <td>Cumprimento da "Regra de Ouro" (Preenchimento do S.P.I.C.E.D).</td>
+                        <td>Evita a irritação do cliente no Kick-off por repetir a dor.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dept-tag" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8;">Produto (Tech)</span></td>
+                        <td>Aprimoramento contínuo dos Prompts nativos do Gideão (IA).</td>
+                        <td>Aumenta o self-service do Tripulante na Plataforma.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dept-tag" style="background: rgba(167, 139, 250, 0.2); color: #a78bfa;">Marketing</span></td>
+                        <td>Geração de lembretes para Eventos (Mentoria / Vendedor Turbo).</td>
+                        <td>Garante o engajamento vital da base nos rituais.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide10">
+    <div class="content-container">
+        <h2 class="slide-title" style="width: auto;">A Agenda do Navegador</h2>
+        <div class="content-area">
+            <div class="bleed-text-side">
+                <p>O sucesso do cliente G30 exige método e previsibilidade.</p>
+                <p>Os nossos Navegadores executam em média <strong>35 atividades rastreáveis no CRM</strong> por dia.</p>
+                <p>A agenda é blindada: manhãs focadas em check-ins e contactos ativos; tardes destinadas a reuniões (PPL) e acionamento de réguas de comunicação.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070" alt="Dashboard de CRM">
+    </div>
+</div>
+
+<!-- Slide 11: Image_Right_Text_Left -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">Os Nossos Pedidos (Asks)</h2>
+    <div class="content-area">
+        <div class="image-right-layout">
+            <div class="text-content bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-lock"></i> <strong>Trava Sistémica no CRM:</strong> Apoio de Operações para criar um bloqueio no Pipedrive que impeça mover o Card para CS se o SPICED estiver vazio.</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>Treino em I.A.:</strong> Orçamento/Tempo para capacitar Navegadores no uso de Prompts do Gemini para estruturação de Dashboards.</li>
+                    <li><i class="fa-solid fa-paper-plane"></i> <strong>Automação Zenvia:</strong> Refinamento da esteira para "Clientes Desaparecidos", reduzindo o esforço manual do Navegador.</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=2070" alt="Reunião Estratégica">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Q&A -->
+<div class="slide-container" id="slide12">
+    <div class="content-area">
+        <div class="qa-layout">
+            <h2>Dúvidas?</h2>
+            <p>Obrigado pelo tempo e pela parceria contínua.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
